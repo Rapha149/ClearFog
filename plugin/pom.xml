@@ -7,22 +7,45 @@
     <parent>
         <artifactId>ClearFog-parent</artifactId>
         <groupId>de.rapha149.clearfog</groupId>
-        <version>1.6.8</version>
+        <version>1.6.9</version>
     </parent>
 
     <artifactId>ClearFog</artifactId>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <configuration>
+                    <relocations>
+                        <relocation>
+                            <pattern>com.tcoded.folialib</pattern>
+                            <shadedPattern>de.rapha149.clearfog.libs.folialib</shadedPattern>
+                        </relocation>
+                    </relocations>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 
     <dependencies>
         <dependency>
             <groupId>org.spigotmc</groupId>
             <artifactId>spigot</artifactId>
-            <version>1.18-R0.1-SNAPSHOT</version>
+            <version>1.21.10-R0.1-SNAPSHOT</version>
             <scope>provided</scope>
         </dependency>
         <dependency>
             <groupId>org.json</groupId>
             <artifactId>json</artifactId>
             <version>20240303</version>
+        </dependency>
+        <dependency>
+            <groupId>com.tcoded</groupId>
+            <artifactId>FoliaLib</artifactId>
+            <version>0.5.1</version>
+            <scope>compile</scope>
         </dependency>
         <dependency>
             <groupId>de.rapha149.clearfog</groupId>
@@ -113,6 +136,18 @@
             <artifactId>ClearFog-1_21_R5</artifactId>
             <version>${project.parent.version}</version>
             <scope>compile</scope>
-        </dependency>  
+        </dependency>
+        <dependency>
+            <groupId>de.rapha149.clearfog</groupId>
+            <artifactId>ClearFog-1_21_R6</artifactId>
+            <version>${project.parent.version}</version>
+            <scope>compile</scope>
+        </dependency>
+        <dependency>
+            <groupId>de.rapha149.clearfog</groupId>
+            <artifactId>ClearFog-1_21_R7</artifactId>
+            <version>${project.parent.version}</version>
+            <scope>compile</scope>
+        </dependency>    
     </dependencies>
 </project>
