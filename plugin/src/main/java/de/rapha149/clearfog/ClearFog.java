@@ -20,18 +20,25 @@ import static de.rapha149.clearfog.Util.config;
 
 public final class ClearFog extends JavaPlugin {
 
-    private static final Map<String, String> VERSIONS = Map.of(
-            "1.20.5", "1_20_R4",
-            "1.20.6", "1_20_R4",
-            "1.21.1", "1_21_R1",
-            "1.21.3", "1_21_R2",
-            "1.21.4", "1_21_R3",
-            "1.21.5", "1_21_R4",
-            "1.21.6", "1_21_R5",
-            "1.21.7", "1_21_R5",
-            "1.21.8", "1_21_R5"
+    private static final Map<String, String> VERSIONS = Map.ofEntries(
+            Map.entry("1.20.5", "1_20_R4"),
+            Map.entry("1.20.6", "1_20_R4"),
+            Map.entry("1.21.1", "1_21_R1"),
+            Map.entry("1.21.3", "1_21_R2"),
+            Map.entry("1.21.4", "1_21_R3"),
+            Map.entry("1.21.5", "1_21_R4"),
+            Map.entry("1.21.6", "1_21_R5"),
+            Map.entry("1.21.7", "1_21_R5"),
+            Map.entry("1.21.8", "1_21_R5"),
+            Map.entry("1.21.10", "1_21_R6"),
+            Map.entry("1.21.11", "1_21_R7"),
+            Map.entry("26.1", "26_R1"),
+            Map.entry("26.1.1", "26_R1"),
+            Map.entry("26.1.2", "26_R1"),
+            Map.entry("26.2", "26_R2"),
+            Map.entry("26.3", "26_R3")
     );
-    private static final String NEWEST_VERSION = "1_21_R5";
+    private static final String NEWEST_VERSION = "26_R3";
 
     private static ClearFog instance;
 
@@ -40,8 +47,19 @@ public final class ClearFog extends JavaPlugin {
         instance = this;
 
         String craftBukkitPackage = Bukkit.getServer().getClass().getPackage().getName();
-        String nmsVersion = craftBukkitPackage.contains(".v") ? craftBukkitPackage.split("\\.")[3].substring(1) :
-                VERSIONS.getOrDefault(Bukkit.getBukkitVersion().split("-")[0], NEWEST_VERSION);
+        String nmsVersion;
+        if (craftBukkitPackage.contains(".v"))
+            nmsVersion = craftBukkitPackage.split("\\.")[3].substring(1);
+        else {
+            // since 26.1 paper and its forks report the api version as "26.1.2.build.69-stable"
+            String bukkitVersion = Bukkit.getBukkitVersion().split("-")[0];
+            int buildIndex = bukkitVersion.indexOf(".build.");
+            if (buildIndex != -1)
+                bukkitVersion = bukkitVersion.substring(0, buildIndex);
+            nmsVersion = VERSIONS.getOrDefault(bukkitVersion, NEWEST_VERSION);
+        }
+        getLogger().info("Server version \"" + Bukkit.getBukkitVersion() + "\" detected, using version support \"" + nmsVersion + "\".");
+
         try {
             WRAPPER = (VersionWrapper) Class.forName(VersionWrapper.class.getPackage().getName() + ".Wrapper" + nmsVersion).newInstance();
         } catch (IllegalAccessException | InstantiationException e) {
